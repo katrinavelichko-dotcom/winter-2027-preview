@@ -19,17 +19,18 @@ body{margin:0;background:var(--sky);color:var(--cream)}
 .intro{position:absolute;top:0;width:100%;padding:clamp(27px,9cqw,43px) 7.7% 0}
 .intro h1{font:400 clamp(28px,10.15cqw,49px)/.99 Lobster,Georgia,serif;margin:0 0 17px;max-width:max-content;color:#fff2d2;text-shadow:0 3px 0 #32618565;transform:rotate(-5deg);transform-origin:18% 50%}
 .title-words{display:block;line-height:1.05}
-.title-year{display:block;line-height:.89;font-size:2.68em;letter-spacing:-.044em;padding-left:.26em}
-.year-prefix{display:inline-block;font-size:.32em;letter-spacing:0;margin:0 .08em 0 -.77em;vertical-align:.32em}
+.title-year{display:block;line-height:.93;font-size:2.32em;letter-spacing:-.044em}
+.year-suffix{font-size:.44em;letter-spacing:0;vertical-align:.12em}
+.intro-copy{max-width:28ch;margin:0 0 15px;color:#fff4da;font-size:clamp(16px,4.36cqw,19px);line-height:1.38;text-shadow:0 1px 5px #132f4d}
 .go{display:inline-grid;place-items:center;min-height:45px;padding:8px 20px;border:1px solid #f3dbb3;border-radius:6px;background:#fae8c1;color:var(--ink);box-shadow:0 3px #2545604a;font:550 17px/1.2 Oswald,'Arial Narrow',sans-serif;letter-spacing:.015em;cursor:pointer}
 .go:hover{background:#fff0d1}
-.go:focus-visible,textarea:focus-visible,select:focus-visible,.choice:has(:focus-visible){outline:2px solid #ffdc8c;outline-offset:3px}
+.go:focus-visible,textarea:focus-visible,input[type=date]:focus-visible{outline:2px solid #ffdc8c;outline-offset:3px}
 .intro .scroll-hint{margin:12px 0 0;font:400 17px/1.35 Oswald,'Arial Narrow',sans-serif;max-width:16em;text-shadow:0 2px 6px #244a76}
 .scroll-hint[hidden]{display:none}
 .stop{position:absolute;left:8%;right:8%;isolation:isolate}
 #first{top:261.54cqw}
 #second{top:402.56cqw;right:15%}
-#third{top:666.67cqw;left:20%}
+#third{top:666.67cqw;left:13%;right:13%}
 #fourth{top:873.85cqw;left:18%}
 .stop::before{
   content:'';position:absolute;z-index:-1;inset:-33px -29px -28px;pointer-events:none;
@@ -39,19 +40,13 @@ body{margin:0;background:var(--sky);color:var(--cream)}
 .stop h2,.waiting h2,.safety h2{max-width:18em;margin:0 0 11px;font:500 clamp(22px,6.1cqw,29px)/1.19 Oswald,'Arial Narrow',sans-serif;letter-spacing:.002em;text-wrap:pretty;text-shadow:0 1px 5px #102e4c}
 .question-lead{font:400 16px/1.35 Oswald,'Arial Narrow',sans-serif;margin:0 0 5px;color:#ffedc8}
 .count{font:500 14px/1.3 Oswald,'Arial Narrow',sans-serif;letter-spacing:.077em;color:#f5e1b5;margin:0 0 8px;text-shadow:0 1px 3px #081c33}
-textarea,select{width:100%;display:block;border:1px solid #f9e6c77e;border-radius:5px;background:#102e49d9;color:#fff4d8;font:400 16px/1.35 Oswald,'Arial Narrow',sans-serif;letter-spacing:.012em;padding:8px 10px}
+textarea,input[type=date]{width:100%;min-width:0;display:block;border:1px solid #f9e6c77e;border-radius:5px;background:#102e49d9;color:#fff4d8;font:400 16px/1.35 Oswald,'Arial Narrow',sans-serif;letter-spacing:.012em;padding:8px 10px}
 textarea{resize:vertical;min-height:58px;max-height:92px}
-select{min-height:44px}
+input[type=date]{min-height:46px;color-scheme:dark;appearance:none}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
 textarea::placeholder{color:#f5e8ced9}
-.field-label{display:block;font-size:16px;line-height:1.4;margin:11px 0 5px}
 .stop .go{margin-top:12px}
-.choices,.choice-list{display:grid;gap:2px;border:0;padding:0;margin:0;min-width:0}
-.choice{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px;border-bottom:1px solid #e1d4ae4f;color:var(--cream);font-size:16px;line-height:1.27;text-shadow:0 1px 4px #071a2c;cursor:pointer}
-.choice:has(:checked){background:#123b5dbb;border-color:#f8dfaa}
-.choice input{margin:0;flex:none;width:16px;height:16px;accent-color:#f6dfa7}
-.custom{margin-top:8px}
-.detail summary{width:fit-content;min-height:40px;padding:8px 2px;color:#fff0cf;cursor:pointer}
-.detail[open]{margin-bottom:4px}
+.date-title{display:block}
 .ending{
   --finish-y:1007.69cqw;
   padding:var(--finish-y) 5.5% max(40px,10cqw);
@@ -68,7 +63,9 @@ textarea::placeholder{color:#f5e8ced9}
   radial-gradient(circle at 100% 50%,var(--post-edge) 5px,transparent 5.7px) top right/8px 20px repeat-y}
 .postcard-paper::after{content:'';position:absolute;inset:10px;border:1px solid #bc956460;pointer-events:none}
 .postcard-head{position:relative;border-bottom:1px solid #c0a07990;margin:0 0 20px;padding:8px 0 15px;text-align:center}
-.postcard h2,.postcard-signature{margin:0;color:#912f33;font:400 clamp(29px,9cqw,46px)/1.16 Lobster,Georgia,serif}
+.postcard h2{max-width:none;margin:3px 0 8px;color:#912f33;font:400 clamp(28px,8.7cqw,42px)/1.06 Lobster,Georgia,serif;text-shadow:none;text-wrap:balance}
+.postcard-open{margin:0;color:#912f33;font:650 11px/1.35 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.postcard-written{margin:0;color:#795333;font:400 12px/1.35 Georgia,'Times New Roman',serif}
 .postcard-symbol{position:absolute;top:-19px;color:#9e3b37;font:20px/1 Georgia,serif}
 .postcard-symbol:last-child{right:1px;color:#386279}
 .postcard-bauble{left:2px;top:-9px;width:13px;height:17px;border-radius:49%;background:radial-gradient(ellipse at 32% 28%,#ca6350,#a3413c 47%,#7b2d31 85%)}
@@ -76,10 +73,16 @@ textarea::placeholder{color:#f5e8ced9}
 .postcard-bauble::after{content:'';position:absolute;left:6.5px;bottom:calc(100% + 3px);width:1px;height:17px;background:#a6764e}
 .postcard-label{margin:0 0 4px;color:#795333;font:650 11px/1.35 system-ui,sans-serif;letter-spacing:.075em;text-transform:uppercase}
 .postcard-copy{margin:0 0 14px;font:400 16px/1.51 Georgia,'Times New Roman',serif}
-.postcard-copy.card-scene{font-size:19px;font-weight:600;line-height:1.38}
-.postcard-note{margin:15px 0;padding:10px 11px 1px;border-left:2px solid #9e514a;background:#e6c68b38}
-.postcard-note .postcard-label{color:#912f33}
-.postcard-signature{text-align:center;font-size:clamp(23px,7cqw,32px);margin-top:19px}
+.postcard-return{margin:18px 0 0;padding:11px 10px;border-left:2px solid #9e514a;background:#e6c68b38}
+.postcard-return .postcard-label{color:#912f33}
+.postcard-return .postcard-copy{margin:0;font-size:14px;line-height:1.4}
+.postcard--draft{padding:10px}
+.postcard--draft .postcard-paper{padding:23px 17px 18px}
+.postcard--draft .postcard-head{margin-bottom:12px;padding:6px 0 10px}
+.postcard--draft h2{font-size:clamp(22px,6.6cqw,32px)}
+.postcard--draft [data-card-text]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.35;margin-bottom:10px}
+.postcard--draft .postcard-return{margin-top:10px;padding:8px 7px}
+.postcard--draft .postcard-return .postcard-copy{font-size:13px}
 a.go{text-decoration:none}
 a.go[aria-disabled=true]{opacity:.64;pointer-events:none}
 .safety{padding:21px;border:1px solid #ead8af80;border-radius:7px;background:#0f2948;color:#fff0d2}
@@ -422,74 +425,46 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 
   <header class="intro">
-    <h1><span class="title-words">Твоё<br>предсказание</span><span class="title-year"><span class="year-prefix">на</span>2027</span></h1>
+    <h1><span class="title-words">Чего ты ждёшь от</span> <span class="title-year">2027<span class="year-suffix">-го?</span></span></h1>
+    <p class="intro-copy">Ответь на два вопроса и сохрани открытку. Открой её через время, чтобы увидеть, что сбылось и чего хочется теперь.</p>
     <button class="go" id="start" type="button">Начать спуск</button>
     <p class="scroll-hint" id="hint" role="status" hidden>Листай, чтобы санки ехали.</p>
   </header>
 
   <form class="stop" id="first">
     <p class="count">Остановка 1 из 4</p>
-    <h2 tabindex="-1"><label for="first-answer">Какое «вот бы…» первым приходит в голову, когда ты думаешь о 2027-м?</label></h2>
+    <h2 tabindex="-1"><label for="first-answer">Чего ты хочешь от 2027-го?</label></h2>
     <textarea id="first-answer" placeholder="Напиши своими словами" maxlength="240" rows="2" required></textarea>
-    <label class="field-label" for="topic">Тема желания (необязательно)</label>
-    <select id="topic">
-      <option value="">Без темы</option>
-      <option value="space">Дом или своё пространство</option>
-      <option value="work">Свой проект, работа или творчество</option>
-      <option value="people">Отношения и близкие</option>
-      <option value="ease">Здоровье и самочувствие</option>
-      <option value="change">Перемены и новые впечатления</option>
-      <option value="other">Другое</option>
-    </select>
     <button class="go" type="submit">Дальше</button>
   </form>
 
   <form class="stop" id="second">
     <p class="count">Остановка 2 из 4</p>
-    <p class="question-lead">Представь, что твоё желание сбылось.</p>
-    <h2 id="scene-question" tabindex="-1">Какой момент тебе больше всего хочется прожить?</h2>
-    <fieldset class="choices" aria-labelledby="scene-question" id="scenes">
-      <div class="choice-list" id="scene-main"></div>
-      <details class="detail" id="scene-options">
-        <summary id="scene-options-label">Ещё варианты</summary>
-        <div class="choice-list" id="scene-extra"></div>
-      </details>
-    </fieldset>
-    <div class="custom" id="scene-custom" hidden>
-      <label class="sr-only" for="scene-answer">Твой момент</label>
-      <textarea id="scene-answer" rows="2" maxlength="240" placeholder="Опиши свой момент"></textarea>
-    </div>
-    <details class="detail" id="scene-detail" hidden>
-      <summary>Добавить свою деталь</summary>
-      <label class="sr-only" for="scene-detail-answer">Деталь твоего кадра</label>
-      <textarea id="scene-detail-answer" rows="2" maxlength="160" placeholder="Что именно ты видишь в этом кадре?"></textarea>
-    </details>
-    <button class="go" type="submit">Дальше</button>
+    <h2 tabindex="-1"><label for="change-answer">Что изменится в твоей жизни, если желание сбудется?</label></h2>
+    <textarea id="change-answer" rows="2" maxlength="240" placeholder="Напиши своими словами" required></textarea>
+    <button class="go" type="submit">Посмотреть открытку</button>
   </form>
 
   <form class="stop" id="third">
     <p class="count">Остановка 3 из 4</p>
-    <h2 id="meaning-question" tabindex="-1">Что в этом моменте для тебя самое важное?</h2>
-    <fieldset class="choices" aria-labelledby="meaning-question" id="meanings"></fieldset>
-    <div class="custom" id="meaning-custom" hidden>
-      <label class="sr-only" for="meaning-answer">Что для тебя важно</label>
-      <textarea id="meaning-answer" rows="2" maxlength="220" placeholder="Напиши, что для тебя важно"></textarea>
-    </div>
-    <button class="go" type="submit">Дальше</button>
+    <h2 tabindex="-1">Черновик открытки</h2>
+    <p class="question-lead" id="draft-empty">Здесь появится открытка с твоими ответами.</p>
+    <div id="draft-card" hidden></div>
+    <button class="go" type="submit">Выбрать дату</button>
   </form>
 
   <form class="stop" id="fourth">
     <p class="count">Остановка 4 из 4</p>
-    <h2 tabindex="-1"><label for="note">Что из этого ты хочешь запомнить для себя?</label></h2>
-    <textarea id="note" rows="2" maxlength="180" placeholder="Одну мысль, которую хочется забрать с собой" required></textarea>
-    <button class="go" type="submit">Открыть открытку</button>
+    <h2 tabindex="-1"><label class="date-title" for="open-date">Когда ты хочешь открыть открытку?</label></h2>
+    <input id="open-date" type="date" value="2027-12-31" required>
+    <button class="go" type="submit">К сохранению</button>
   </form>
 
   <section class="ending" id="ending" aria-label="Открытка на 2027-й">
     <div id="finish-line" aria-hidden="true"></div>
     <div class="waiting" id="waiting">
       <h2 tabindex="-1">Твоя открытка на 2027-й</h2>
-      <p>Ответь на четыре вопроса по пути, чтобы её открыть.</p>
+      <p>Ответь на два вопроса и выбери дату открытия.</p>
       <button class="go secondary" id="back" type="button">К первому вопросу</button>
     </div>
     <div class="safety" id="support-result" hidden>
@@ -499,26 +474,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <button class="go secondary" id="support-back" type="button">Вернуться к ответу</button>
     </div>
     <div id="result" hidden>
-      <article class="postcard" id="postcard">
-        <div class="postcard-paper">
-          <header class="postcard-head">
-            <span class="postcard-symbol postcard-bauble" aria-hidden="true"></span>
-            <h2 id="postcard-title" tabindex="-1">Мой 2027-й</h2>
-            <span class="postcard-symbol" aria-hidden="true">✦</span>
-          </header>
-          <div id="card-content"></div>
-          <p class="postcard-signature">С Новым годом!</p>
-        </div>
-      </article>
+      <div id="postcard"></div>
       <canvas id="card-canvas" hidden></canvas>
       <div class="actions">
-        <a class="go" id="save" download="Мой 2027-й.png" aria-disabled="true">Сохранить PNG</a>
+        <a class="go" id="save" download="Открытка на 2027.png" aria-disabled="true">Сохранить открытку</a>
         <button class="go secondary" id="share" type="button">Поделиться</button>
       </div>
       <p class="status" id="result-status" role="status"></p>
       <textarea class="share-text" id="share-text" aria-label="Текст открытки для копирования" readonly hidden></textarea>
     </div>
   </section>
+  <template id="postcard-template">
+    <article class="postcard">
+      <div class="postcard-paper">
+        <header class="postcard-head">
+          <span class="postcard-symbol postcard-bauble" aria-hidden="true"></span>
+          <p class="postcard-open">Открыть</p>
+          <h2 tabindex="-1"><time data-card-date></time></h2>
+          <p class="postcard-written">Записано <time data-written-date></time></p>
+          <span class="postcard-symbol" aria-hidden="true">✦</span>
+        </header>
+        <p class="postcard-label">Сейчас я хочу</p>
+        <p class="postcard-copy" data-card-text="wish"></p>
+        <p class="postcard-label">Что для меня изменится</p>
+        <p class="postcard-copy" data-card-text="change"></p>
+        <footer class="postcard-return">
+          <p class="postcard-label">Когда открою снова</p>
+          <p class="postcard-copy">Что сбылось? Чего я всё ещё хочу? Что теперь важнее?</p>
+        </footer>
+      </div>
+    </article>
+  </template>
 </main>
 <script>
 function paintPostcard(canvas, card, displayWidth) {
@@ -532,7 +518,7 @@ function paintPostcard(canvas, card, displayWidth) {
   const red = '#912f33';
   const gold = '#9b6b46';
   const lines = [];
-  let y = 145;
+  let y = 155;
 
   function addCopy(copy, font, lineHeight, color) {
     ctx.font = font;
@@ -563,27 +549,17 @@ function paintPostcard(canvas, card, displayWidth) {
     }
   }
 
-  addCopy('МОЁ ЖЕЛАНИЕ', '650 11px system-ui', 22, gold);
+  addCopy('СЕЙЧАС Я ХОЧУ', '650 11px system-ui', 22, gold);
   addCopy(card.wish, '400 16px Georgia', 24, ink);
-  y += 14;
-  addCopy('МОЙ КАДР', '650 11px system-ui', 23, gold);
-  addCopy('«' + card.scene + '»', '600 19px Georgia', 27, ink);
-  if (card.ownMeaning) {
-    y += 5;
-    addCopy('ЧТО МНЕ В ЭТОМ ВАЖНО', '650 11px system-ui', 22, gold);
-    addCopy(card.ownMeaning, '400 16px Georgia', 24, ink);
-  }
-  y += 13;
-  addCopy(card.support, '400 16px Georgia', 24, ink);
-  const noteTop = y + 4;
-  y += 30;
-  addCopy('ЧТО Я ХОЧУ ЗАПОМНИТЬ', '650 11px system-ui', 23, red);
-  addCopy(card.note, '400 16px Georgia', 24, ink);
+  y += 11;
+  addCopy('ЧТО ДЛЯ МЕНЯ ИЗМЕНИТСЯ', '650 11px system-ui', 22, gold);
+  addCopy(card.change, '400 16px Georgia', 24, ink);
+  const noteTop = y + 3;
+  y += 24;
+  addCopy('КОГДА ОТКРОЮ СНОВА', '650 11px system-ui', 21, red);
+  addCopy(card.prompts, '400 14px Georgia', 20, ink);
   const noteBottom = y - 5;
-  y += 22;
-  addCopy(card.blessing, '400 16px Georgia', 24, ink);
-  const footer = y + 34;
-  const height = footer + 42;
+  const height = noteBottom + edge + 21;
 
   canvas.width = width * scale;
   canvas.height = height * scale;
@@ -605,13 +581,14 @@ function paintPostcard(canvas, card, displayWidth) {
 
   const radius = Math.max(5, Math.round(width * .02));
   const step = radius * 2 + 9;
-  for (const [span, cross] of [[width, height], [height, width]]) {
+  for (const horizontal of [true, false]) {
+    const [span, cross] = horizontal ? [width, height] : [height, width];
     const count = Math.floor((span - edge * 2 - 15) / step);
     for (let i = 1; i <= count; i++) {
       const along = span / 2 + (i - (count + 1) / 2) * step;
       for (const side of [edge, cross - edge]) {
         ctx.beginPath();
-        if (span === width) ctx.arc(along, side, radius, 0, Math.PI * 2);
+        if (horizontal) ctx.arc(along, side, radius, 0, Math.PI * 2);
         else ctx.arc(side, along, radius, 0, Math.PI * 2);
         ctx.fillStyle = blue;
         ctx.fill();
@@ -675,19 +652,23 @@ function paintPostcard(canvas, card, displayWidth) {
   ctx.fillStyle = '#9f7446';
   ctx.fillRect(x - 2, 52, 6, 4);
   sparkle(width - x - 1, 57, 14, '#38657b');
-  sparkle(x + 23, 89, 5, '#a6764e');
-  sparkle(width - x - 22, 88, 5, '#a6764e');
+  sparkle(x + 13, 57, 4, '#a6764e');
 
   ctx.textAlign = 'center';
-  ctx.font = Math.min(51, Math.floor(width * .147)) + 'px Lobster';
+  ctx.font = '650 11px system-ui';
   ctx.fillStyle = red;
-  ctx.fillText('Мой 2027-й', width / 2, 102, textWidth);
+  ctx.fillText('ОТКРЫТЬ', width / 2, 56);
+  ctx.font = Math.min(44, Math.floor(width * .108)) + 'px Lobster';
+  ctx.fillText(card.openingLabel, width / 2, 91, textWidth);
+  ctx.fillStyle = '#795333';
+  ctx.font = '400 12px Georgia';
+  ctx.fillText('Записано ' + card.writtenLabel, width / 2, 112, textWidth);
   ctx.textAlign = 'left';
 
   ctx.strokeStyle = '#9e74466c';
   ctx.beginPath();
-  ctx.moveTo(x, 122);
-  ctx.lineTo(width - x, 122);
+  ctx.moveTo(x, 130);
+  ctx.lineTo(width - x, 130);
   ctx.stroke();
   ctx.fillStyle = '#e6c68b38';
   ctx.fillRect(x - 8, noteTop, textWidth + 16, noteBottom - noteTop);
@@ -699,66 +680,7 @@ function paintPostcard(canvas, card, displayWidth) {
     ctx.fillStyle = line.color;
     ctx.fillText(line.text, x, line.y);
   }
-  ctx.textAlign = 'center';
-  ctx.font = '32px Lobster';
-  ctx.fillStyle = red;
-  ctx.fillText('С Новым годом!', width / 2, footer, textWidth);
 }
-
-const scenes = {
-  news: 'Мне приходит новость, которую я давно жду.',
-  made: 'Я впервые вижу вживую то, что удалось создать.',
-  place: 'Я наконец оказываюсь в месте, о котором мечтаю.',
-  reunion: 'Я обнимаю человека, по которому скучаю.',
-  health: 'Я просыпаюсь и впервые за долгое время чувствую себя хорошо.',
-  dare: 'Я делаю то, на что давно не решаюсь.',
-  seen: 'Кто-то говорит, что ему важно то, что я делаю.',
-};
-
-const scenesByTopic = {
-  space: ['place', 'made', 'news'],
-  work: ['made', 'seen', 'news'],
-  people: ['reunion', 'news', 'dare'],
-  ease: ['health', 'dare', 'reunion'],
-  change: ['dare', 'place', 'news'],
-};
-
-const meanings = {
-  pride: 'Гордиться собой.',
-  recognition: 'Почувствовать, что меня замечают.',
-  independence: 'Иметь больше свободы делать по-своему.',
-  ease: 'Выдохнуть и почувствовать себя спокойнее.',
-  closeness: 'Почувствовать близость и поддержку.',
-};
-
-const meaningWish = {
-  pride: 'В этом кадре тебе особенно дорого чувство гордости за себя. Пусть у тебя получится однажды оглянуться и подумать, сколько всего у тебя вышло.',
-  recognition: 'В этом кадре важно почувствовать, что тебя видят. Пусть в новом году будет больше людей, которым близко то, что для тебя так много значит.',
-  independence: 'В этом кадре тебе дорога свобода решать по-своему. Пусть у тебя получится прожить этот момент и по дороге к нему будет больше решений, которым хочется сказать «это мой выбор».',
-  ease: 'В этом кадре тебе важно выдохнуть. Пусть ощущение, что можно чуть отпустить плечи и побыть в своём темпе, приходит к тебе чаще.',
-  closeness: 'В этом кадре тебе важна близость. Пусть рядом будут люди, которым хочется написать среди обычного дня и с которыми можно разделить то, что для тебя важно.',
-};
-
-const sceneWish = {
-  news: 'Пусть однажды у тебя будет та самая новость, ради которой хочется остановиться и перечитать её ещё раз.',
-  made: 'Пусть тебе однажды удастся увидеть результат вживую и задержаться рядом подольше, чтобы его рассмотреть.',
-  place: 'Пусть у тебя получится однажды оглядеться и понять, что ты именно там, где так хотелось оказаться.',
-  reunion: 'Пусть у тебя будет такой момент, когда можно обнять человека и больше никуда не спешить.',
-  health: 'Пусть у тебя будет больше лёгких дней, когда хватает сил на то, что радует.',
-  dare: 'Пусть однажды у тебя получится прожить этот момент и улыбнуться от того, что решиться всё-таки вышло.',
-  seen: 'Пусть в новом году тебя чаще находят люди, которым важно то, что делаешь именно ты.',
-};
-
-const topicWish = {
-  space: 'Пусть у тебя получится найти или создать своё место и однажды оглядеться в нём с удовольствием.',
-  work: 'Пусть у тебя получится прожить именно этот момент. И пусть в новом году у тебя будет больше свободы заниматься тем, что для тебя важно.',
-  people: 'Пусть у тебя будет больше моментов, когда рядом с другими людьми можно быть собой и чувствовать, что тебя понимают.',
-  ease: 'Пусть в новом году будет больше дней, когда тебе спокойно и есть силы на то, что любишь.',
-  change: 'Пусть в новом году у тебя появится возможность прожить этот момент и ещё несколько раз приятно удивить себя.',
-  other: 'Пусть у тебя получится прожить этот момент. И пусть однажды среди обычного дня случится что-то из того, что ты сегодня представляешь.',
-};
-
-const newYearWish = 'Пусть в 2027-м у тебя будет больше доверия к себе, больше поддержки рядом и больше дней, когда тебе по-настоящему хорошо.';
 
 function needsSupport(value) {
   const text = value.toLowerCase().replace(/ё/gu, 'е').replace(/\s+/gu, ' ')
@@ -769,212 +691,177 @@ function needsSupport(value) {
 
 function setupQuestions({ get, goToStop }) {
   const forms = ['first', 'second', 'third', 'fourth'].map(get);
-  const wish = get('first-answer');
-  const topic = get('topic');
-  const sceneAnswer = get('scene-answer');
-  const detail = get('scene-detail-answer');
-  const meaningAnswer = get('meaning-answer');
-  const note = get('note');
-  const resultPanel = get('result');
-  const supportPanel = get('support-result');
-  const postcard = get('postcard');
+  const fields = [get('first-answer'), get('change-answer')];
+  const openDate = get('open-date');
+  const template = get('postcard-template');
+  const draft = get('draft-card');
+  const draftEmpty = get('draft-empty');
+  const result = get('result');
+  const support = get('support-result');
+  const waiting = get('waiting');
+  const finalCard = get('postcard');
   const canvas = get('card-canvas');
   const save = get('save');
   const status = get('result-status');
   const shareText = get('share-text');
-  const sceneOptions = get('scene-options');
-  const sceneDetails = new Map();
-  let opened = false;
+  const back = get('back');
+  let finished = false;
+  let showSupport = false;
   let supportIndex = -1;
   let exportVersion = 0;
+  let exportUrl;
+  let exportFile;
 
-  function selection(groupId) {
-    return get(groupId).querySelector('input:checked')?.value || '';
+  const dayCode = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map(number => String(number).padStart(2, '0')).join('-');
+  const today = new Date();
+  const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  const writtenDay = dayCode(today);
+  openDate.min = dayCode(tomorrow);
+  const suggestedDay = openDate.value < openDate.min ? openDate.min : openDate.value;
+  openDate.value = suggestedDay;
+  const formatter = new Intl.DateTimeFormat('ru-RU', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+  const calendarLabel = day => formatter.format(new Date(day + 'T00:00:00Z')).replace(/\s*г\.$/u, '');
+  const writtenLabel = calendarLabel(writtenDay);
+  const words = field => field.value.trim().replace(/\s+/gu, ' ');
+
+  function makeCard(host, compact = false) {
+    host.append(template.content.cloneNode(true));
+    if (compact) host.firstElementChild.classList.add('postcard--draft');
   }
 
-  function option(group, key, title, checked, required = false) {
-    const label = document.createElement('label');
-    label.className = 'choice';
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = group;
-    input.value = key;
-    input.required = required;
-    input.checked = checked;
-    label.append(input, title);
-    return label;
-  }
+  makeCard(draft, true);
+  makeCard(finalCard);
 
-  function updateSceneSummary() {
-    const extra = get('scene-extra').querySelector('input:checked');
-    get('scene-options-label').textContent = extra && !sceneOptions.open
-      ? 'Выбрано — ' + scenes[extra.value]
-      : 'Ещё варианты';
-  }
-
-  function showFields() {
-    const sceneType = selection('scenes');
-    get('scene-custom').hidden = sceneType !== 'custom';
-    get('scene-detail').hidden = !sceneType || sceneType === 'custom';
-    detail.value = sceneDetails.get(sceneType) || '';
-    sceneAnswer.required = sceneType === 'custom';
-    meaningAnswer.required = selection('meanings') === 'custom';
-    get('meaning-custom').hidden = !meaningAnswer.required;
-    sceneAnswer.setCustomValidity('');
-    meaningAnswer.setCustomValidity('');
-    updateSceneSummary();
-  }
-
-  function formatResult() {
-    const text = field => field.value.trim().replace(/\s+/gu, ' ');
-    const sceneType = selection('scenes');
-    const meaningType = selection('meanings');
-    const scene = sceneType === 'custom' ? text(sceneAnswer) : scenes[sceneType];
-    const ownMeaning = meaningType === 'custom' ? text(meaningAnswer) : '';
+  const prompts = finalCard.querySelector('.postcard-return .postcard-copy').textContent;
+  const buildCard = () => {
+    const openingDay = openDate.validity.valid && openDate.valueAsDate
+      ? openDate.value
+      : suggestedDay;
     return {
-      wish: text(wish),
-      scene: (scenes[sceneType] && text(detail)) || scene,
-      meaning: ownMeaning || meanings[meaningType],
-      ownMeaning,
-      support: meaningWish[meaningType] || sceneWish[sceneType] || topicWish[topic.value] || topicWish.other,
-      note: text(note),
-      blessing: newYearWish,
+      wish: words(fields[0]),
+      change: words(fields[1]),
+      openingDay,
+      openingLabel: calendarLabel(openingDay),
+      writtenDay,
+      writtenLabel,
+      prompts,
     };
+  };
+
+  function fillCard(host, card) {
+    for (const [selector, day, label] of [
+      ['[data-card-date]', card.openingDay, card.openingLabel],
+      ['[data-written-date]', card.writtenDay, card.writtenLabel],
+    ]) {
+      const time = host.querySelector(selector);
+      time.dateTime = day;
+      time.textContent = label;
+    }
+    host.querySelector('[data-card-text="wish"]').textContent = card.wish;
+    host.querySelector('[data-card-text="change"]').textContent = card.change;
   }
 
-  function findSupportAnswer() {
-    const sceneType = selection('scenes');
-    const meaningType = selection('meanings');
-    return [wish.value, sceneType === 'custom' ? sceneAnswer.value : scenes[sceneType] ? detail.value : '',
-      meaningType === 'custom' ? meaningAnswer.value : '', note.value].findIndex(needsSupport);
-  }
-
-  function paragraph(text, style) {
-    const element = document.createElement('p');
-    element.className = style;
-    element.textContent = text;
-    return element;
+  function clearExport() {
+    exportVersion++;
+    if (exportUrl) URL.revokeObjectURL(exportUrl);
+    exportUrl = undefined;
+    exportFile = undefined;
+    save.removeAttribute('href');
+    save.setAttribute('aria-disabled', 'true');
   }
 
   async function preparePicture(card) {
-    const version = ++exportVersion;
-    save.removeAttribute('href');
-    save.setAttribute('aria-disabled', 'true');
+    clearExport();
+    const version = exportVersion;
     try {
       await document.fonts.ready;
-      if (version !== exportVersion || resultPanel.hidden) return;
-      paintPostcard(canvas, card, postcard.clientWidth);
-      const data = canvas.toDataURL('image/png');
-      if (!data.startsWith('data:image/png;base64,')) throw new Error('Empty image');
-      save.href = data;
+      if (version !== exportVersion || result.hidden) return;
+      paintPostcard(canvas, card, finalCard.clientWidth);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (version !== exportVersion || result.hidden) return;
+      if (!blob?.size) throw new Error('Empty postcard');
+      const filename = 'Открытка — открыть ' + card.openingDay + '.png';
+      exportFile = new File([blob], filename, { type: 'image/png' });
+      exportUrl = URL.createObjectURL(blob);
+      save.download = filename;
+      save.href = exportUrl;
       save.removeAttribute('aria-disabled');
     } catch {
-      status.textContent = 'Картинку подготовить не удалось. Через «Поделиться» можно скопировать текст.';
+      if (version === exportVersion) {
+        status.textContent = 'Картинку подготовить не удалось. Через «Поделиться» можно скопировать текст.';
+      }
     }
   }
 
-  function renderResult() {
-    const card = formatResult();
-    const complete = card.wish && card.scene && card.meaning && card.note;
-    supportIndex = findSupportAnswer();
-    supportPanel.hidden = !opened || supportIndex < 0;
-    resultPanel.hidden = !opened || !complete || !supportPanel.hidden;
-    get('waiting').hidden = !supportPanel.hidden || !resultPanel.hidden;
-    if (resultPanel.hidden) {
-      exportVersion++;
-      save.removeAttribute('href');
-      save.setAttribute('aria-disabled', 'true');
-      return;
-    }
-    const label = text => paragraph(text, 'postcard-label');
-    const copy = text => paragraph(text, 'postcard-copy');
-    const memory = document.createElement('div');
-    memory.className = 'postcard-note';
-    memory.append(label('Что я хочу запомнить'), copy(card.note));
-    get('card-content').replaceChildren(
-      label('Моё желание'), copy(card.wish),
-      label('Мой кадр'), paragraph('«' + card.scene + '»', 'postcard-copy card-scene'),
-      ...(card.ownMeaning ? [label('Что мне в этом важно'), copy(card.ownMeaning)] : []),
-      copy(card.support), memory, copy(card.blessing),
-    );
-    preparePicture(card);
-  }
-
-  function refreshResult() {
+  function render() {
     status.textContent = '';
     shareText.hidden = true;
-    if (opened) renderResult();
-  }
+    const card = buildCard();
+    supportIndex = fields.findIndex(field => needsSupport(field.value));
+    const ready = Boolean(card.wish && card.change && supportIndex < 0);
+    draft.hidden = !ready;
+    draftEmpty.hidden = ready;
+    if (ready) fillCard(draft, card);
 
-  function updateTopic() {
-    const previous = selection('scenes');
-    const preferred = scenesByTopic[topic.value] || ['news', 'made', 'place'];
-    const others = Object.keys(scenes).filter(key => !preferred.includes(key));
-    get('scene-main').replaceChildren(
-      ...preferred.map((key, index) => option('scenes', key, scenes[key], key === previous, index === 0)),
-      option('scenes', 'custom', 'Опишу свой момент', previous === 'custom'),
-    );
-    get('scene-extra').replaceChildren(...others.map(key => option('scenes', key, scenes[key], key === previous)));
-    if (others.includes(previous)) sceneOptions.open = true;
-    showFields();
-    refreshResult();
-  }
-
-  function validate(form) {
-    for (const field of form.querySelectorAll('textarea[required]')) {
-      field.setCustomValidity(field.value.trim() ? '' : 'Напиши хотя бы пару слов.');
+    support.hidden = !showSupport || supportIndex < 0;
+    result.hidden = !finished || !ready || !openDate.validity.valid;
+    waiting.hidden = !support.hidden || !result.hidden;
+    back.textContent = ready ? 'К выбору даты' : 'К первому вопросу';
+    if (result.hidden) {
+      clearExport();
+    } else {
+      fillCard(finalCard, card);
+      preparePicture(card);
     }
-    return form.reportValidity();
   }
 
-  topic.addEventListener('change', updateTopic);
-  sceneOptions.addEventListener('toggle', updateSceneSummary);
-  detail.addEventListener('input', () => {
-    const sceneType = selection('scenes');
-    if (scenes[sceneType]) sceneDetails.set(sceneType, detail.value);
-  });
-  for (const group of ['scenes', 'meanings']) {
-    get(group).addEventListener('change', () => {
-      showFields();
-      refreshResult();
-    });
-  }
-  for (const field of [wish, sceneAnswer, detail, meaningAnswer, note]) {
+  for (const field of fields) {
     field.addEventListener('input', () => {
       field.setCustomValidity('');
-      refreshResult();
+      render();
     });
   }
+  openDate.addEventListener('input', render);
+
   forms.forEach((form, index) => form.addEventListener('submit', event => {
     event.preventDefault();
-    const concern = findSupportAnswer();
-    const showSupport = concern >= 0 && concern <= index;
-    const steps = showSupport ? concern + 1 : index + 1;
-    for (const previous of forms.slice(0, steps)) {
-      if (!validate(previous)) return;
+    const concern = fields.findIndex(field => needsSupport(field.value));
+    showSupport = concern >= 0 && concern <= index;
+    const through = showSupport ? concern : Math.min(index, fields.length - 1);
+    for (let step = 0; step <= through; step++) {
+      const field = fields[step];
+      field.setCustomValidity(words(field) ? '' : 'Напиши хотя бы пару слов.');
+      if (!field.checkValidity()) {
+        goToStop(step);
+        field.reportValidity();
+        return;
+      }
     }
     if (showSupport || index === forms.length - 1) {
-      opened = true;
-      renderResult();
+      finished = !showSupport;
+      render();
       goToStop(forms.length);
-      return;
+    } else {
+      render();
+      goToStop(index + 1);
     }
-    goToStop(index + 1);
   }));
-  get('back').addEventListener('click', () => goToStop(0));
-  get('support-back').addEventListener('click', () => goToStop(Math.max(0, supportIndex)));
-  get('meanings').replaceChildren(
-    ...Object.entries(meanings).map(([key, title], index) => option('meanings', key, title, false, index === 0)),
-    option('meanings', 'custom', 'Напишу своими словами', false),
-  );
-  updateTopic();
 
-  let lastWidth=0;
+  back.addEventListener('click', () => {
+    const next = fields.findIndex(field => !words(field) || needsSupport(field.value));
+    goToStop(next < 0 ? 3 : next);
+  });
+  get('support-back').addEventListener('click', () => goToStop(Math.max(0, supportIndex)));
+
+  let lastWidth = 0;
   new ResizeObserver(([entry]) => {
-    const width=Math.round(entry.contentRect.width);
-    if (width===lastWidth) return;
-    lastWidth=width;
-    if (!resultPanel.hidden) preparePicture(formatResult());
+    const width = Math.round(entry.contentRect.width);
+    if (width === lastWidth) return;
+    lastWidth = width;
+    if (!result.hidden) preparePicture(buildCard());
   }).observe(get('ending'));
 
   save.addEventListener('click', event => {
@@ -982,13 +869,18 @@ function setupQuestions({ get, goToStop }) {
   });
 
   get('share').addEventListener('click', async () => {
-    const card = formatResult();
-    const title = 'Мой 2027-й';
+    const card = buildCard();
+    const title = 'Открыть ' + card.openingLabel;
     const text = [
-      title, 'Моё желание\n' + card.wish, 'Мой кадр\n' + card.scene,
-      card.ownMeaning, card.support, 'Запомнить\n' + card.note, card.blessing,
-    ].filter(Boolean).join('\n\n');
+      title, 'Записано ' + card.writtenLabel, 'Сейчас я хочу\n' + card.wish,
+      'Что для меня изменится\n' + card.change, 'Когда открою снова\n' + card.prompts,
+    ].join('\n\n');
     try {
+      const files = exportFile ? [exportFile] : [];
+      if (files.length && navigator.canShare?.({ files })) {
+        await navigator.share({ title, files });
+        return;
+      }
       if (navigator.canShare?.({ text })) {
         await navigator.share({ title, text });
         return;
@@ -1007,6 +899,8 @@ function setupQuestions({ get, goToStop }) {
       status.textContent = 'Скопируй выделенный текст и вставь его в сообщение.';
     }
   });
+
+  render();
 }
 
 (() => {
