@@ -11,7 +11,8 @@
 :root{color-scheme:dark;--cream:#fff0d2;--ink:#163249;font-family:Oswald,'Arial Narrow',sans-serif}
 *{box-sizing:border-box}
 html{overscroll-behavior-y:none}
-body{margin:0;background:#061630;color:var(--cream);overflow-x:clip}
+body{margin:0;background:#061630;color:var(--cream)}
+.sky-frame{overflow:hidden;overflow:clip}
 .world{width:min(100%,476px);margin:auto;position:relative;isolation:isolate;container-type:inline-size}
 .world::after{content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-3;background:linear-gradient(180deg,#4587bf 0,#3b7cb2 140cqw,#285d89 390cqw,#173d66 650cqw,#0b2346 900cqw,#061630 1060cqw);pointer-events:none}
 .world::before{content:'';position:absolute;inset:0;z-index:-2;opacity:.29;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='224' viewBox='0 0 224 224'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.21 .102' numOctaves='3' seed='27' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='224' height='224' filter='url(%23paper)'/%3E%3C/svg%3E");pointer-events:none}
@@ -21,7 +22,7 @@ body{margin:0;background:#061630;color:var(--cream);overflow-x:clip}
 }
 .intro{position:absolute;top:0;width:100%;padding:clamp(28px,9cqw,43px) 7.7% 0;isolation:isolate}
 .intro::before{content:'';position:absolute;z-index:-1;inset:-45% -24% -21% -44%;pointer-events:none;background:radial-gradient(ellipse closest-side,#113d64b5 15%,#153f63a6 44%,#17436665 66%,transparent 100%)}
-.intro h1{font:400 8.8cqw/1.1 Lobster,Georgia,serif;margin:0 0 5.5cqw;color:#fff2d2;text-shadow:0 2px 5px #16345385}
+.intro h1{font:400 8.25cqw/1.1 Lobster,Georgia,serif;margin:0 0 5.5cqw;color:#fff2d2;text-shadow:0 2px 5px #16345385}
 .intro-lead,.intro-copy{color:#fff4da;font-size:clamp(16px,4.4cqw,19px);line-height:1.45;font-weight:380;text-shadow:0 1px 4px #132f4d99}
 .intro-lead{margin:0 0 2cqw}
 .intro-copy{max-width:80%;margin:0 0 5.8cqw;text-wrap:pretty}
@@ -312,6 +313,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
 </head>
 <body>
+<div class="sky-frame">
 <main class="world" id="world">
   <svg class="art" width="390" height="4140" viewBox="0 0 390 4140" id="art" aria-hidden="true">
     <defs>
@@ -526,6 +528,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </section>
 </main>
+</div>
 <script>
 function paintPostcard(canvas, card, displayWidth) {
   const width = Math.max(260, Math.round(displayWidth));
