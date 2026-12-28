@@ -902,9 +902,7 @@ body{min-width:0}
 #world .painted .postcard-paper{overflow:hidden}
 #world #share{width:100%;background:#ffe4aa;color:#153650;min-height:52px;font-size:18px}
 #world #share:disabled{opacity:.65}
-#world .image-help,#world .status{font:400 16px/1.4 var(--reading);color:#fdf2d9;text-align:center;margin:12px auto 0}
-#world .image-help{display:none}
-@media(pointer:coarse),(max-width:919px){#world .image-help{display:block}}
+#world .status{font:400 16px/1.4 var(--reading);color:#fdf2d9;text-align:center;margin:12px auto 0}
 #world #downloads{padding-top:10px;text-align:center}
 #world #downloads a{display:block;padding:12px;color:#ffe2a8;text-underline-offset:4px;font:700 17px/1.35 var(--reading)}
 #world .postcard-copy{white-space:pre-wrap}
@@ -1248,7 +1246,6 @@ body{min-width:0}
       </article>
       
       <div class="actions"><button id="share" class="go" type="button" disabled>Сохранить или поделиться</button></div>
-<p class="image-help">Чтобы сохранить в галерею, зажми картинку и выбери сохранение изображения, если телефон предлагает этот пункт.</p>
 <div id="downloads" hidden></div>
 <p class="status" id="result-status" role="status"></p>
       <p class="keepsake">Спрячь её в заметки или на рабочий стол.<br>Откроешь через год и удивишься!</p>
@@ -1649,7 +1646,6 @@ function setupQuestions({ get, goToStop }) {
 
   share.addEventListener('click',async()=>{
     if(!files.length)return;
-    downloads.hidden=false;
     try{
       if(navigator.share && (!navigator.canShare || navigator.canShare({files}))){
         await navigator.share({files:[...files],title});
@@ -1658,7 +1654,8 @@ function setupQuestions({ get, goToStop }) {
     }catch(e){
       if(e.name==='AbortError')return;
     }
-    status.textContent='Браузер не открыл меню телефона. Можно скачать картинку или зажать её для сохранения.';
+    downloads.hidden=false;
+    status.textContent='В этом браузере можно скачать открытку по ссылке ниже.';
     downloads.scrollIntoView({block:'nearest'});
   });
   render();
