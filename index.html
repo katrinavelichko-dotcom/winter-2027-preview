@@ -865,6 +865,50 @@ body{min-width:0}
 }
 @media(min-width:920px) and (max-width:1080px){#world .guidance{top:44cqw;width:41%;left:10%}#world .opening{left:10%}}
 @media(min-width:920px) and (min-aspect-ratio:17/9){#world .summary{top:31.7cqw}#world .year{top:14cqw}#world .time-title{top:9.5cqw}}
+</style><style>@media(max-width:919px){
+#world .opening,#world .summary{left:7%;width:68%}
+#world .opening{top:21cqw}
+#world .opening p,#world .opening p:nth-child(2),#world .summary .short{font:400 18px/1.29 var(--reading)}
+#world .opening p+p{margin-top:2.5cqw}
+#world .opening .scroll-hint{position:static;max-width:46cqw;font:700 16px/1.25 var(--reading);margin-top:4cqw}
+#world .guidance{left:34%;right:4%;top:162cqw}
+#world .guidance p,#world .guidance .note{font:400 16px/1.26 var(--reading)}
+#world .guidance .note{font-weight:700}
+#world .guidance p+p{margin-top:7px}
+#world .stop .count,#world .stop .continue{font-size:16px}
+#world .stop h2{font-size:clamp(22px,6cqw,25px);line-height:1.16}
+#world .stop .question-lead{font-size:17px;line-height:1.3}
+#world .stop textarea{font:400 18px/1.35 var(--reading);padding:10px 12px;min-height:74px}
+#world .gift p,#world .keepsake,#world .return-note{font-size:17px}
+}
+@media(max-width:365px){
+#world .opening{top:19cqw;width:72%}
+#world .opening h2{margin:0 0 6px}
+#world .opening p,#world .opening p:nth-child(2){line-height:1.2}
+#world .opening p+p{margin-top:6px}
+#world .guidance{left:31%;top:159cqw}
+#world .guidance p,#world .guidance .note{line-height:1.17}
+#world .guidance p+p{margin-top:5px}
+#world .stop h2{line-height:1.12;margin-bottom:8px}
+#world .stop .count{margin-bottom:6px}
+#world .stop .question-lead{margin-bottom:10px;line-height:1.23}
+#world .stop .continue{margin-top:5px}
+#world #fourth .go{padding:10px 14px}
+}
+#world .winter-air{position:absolute;inset:0 -5% auto;height:min(100%,96vh);z-index:-1;pointer-events:none;overflow:hidden}
+#world #result{position:relative;isolation:isolate}
+#world .postcard-photo{display:block;width:100%;height:auto;user-select:auto;-webkit-touch-callout:default;pointer-events:auto}
+#world .postcard-photo+.postcard-photo{margin-top:16px}
+#world .painted .postcard-paper{overflow:hidden}
+#world #share{width:100%;background:#ffe4aa;color:#153650;min-height:52px;font-size:18px}
+#world #share:disabled{opacity:.65}
+#world .image-help,#world .status{font:400 16px/1.4 var(--reading);color:#fdf2d9;text-align:center;margin:12px auto 0}
+#world .image-help{display:none}
+@media(pointer:coarse),(max-width:919px){#world .image-help{display:block}}
+#world #downloads{padding-top:10px;text-align:center}
+#world #downloads a{display:block;padding:12px;color:#ffe2a8;text-underline-offset:4px;font:700 17px/1.35 var(--reading)}
+#world .postcard-copy{white-space:pre-wrap}
+#world #postcard{scroll-margin-top:16px}
 </style></head>
 <body>
 
@@ -1149,7 +1193,7 @@ body{min-width:0}
     <p class="count">Остановка 1 из 4</p>
     <h2 tabindex="-1"><label for="first-answer">Какое место или событие 2027 года ты хочешь вспомнить с мыслью: «Как хорошо, что это случилось»?</label></h2>
     <p class="question-lead" id="first-example">Например: город, поездка, встреча, концерт и даже одно утро, которое захочется запомнить.</p>
-    <textarea id="first-answer" aria-describedby="first-example" placeholder="Напиши своими словами" maxlength="240" rows="2" required></textarea>
+    <textarea id="first-answer" aria-describedby="first-example" placeholder="Напиши своими словами" rows="2" required></textarea>
     <p class="continue" aria-hidden="true">Листай дальше ↓</p>
   </form>
 
@@ -1157,7 +1201,7 @@ body{min-width:0}
     <p class="count">Остановка 2 из 4</p>
     <h2 tabindex="-1"><label for="second-answer">Что ты хочешь попробовать или сделать в 2027-м, даже если придется немного понервничать?</label></h2>
     <p class="question-lead" id="second-example">Например: начать, сказать, попросить, создать, попробовать то, что давно откладывал(а).</p>
-    <textarea id="second-answer" aria-describedby="second-example" rows="2" maxlength="240" placeholder="Напиши своими словами" required></textarea>
+    <textarea id="second-answer" aria-describedby="second-example" rows="2" placeholder="Напиши своими словами" required></textarea>
     <p class="continue" aria-hidden="true">Листай дальше ↓</p>
   </form>
 
@@ -1165,7 +1209,7 @@ body{min-width:0}
     <p class="count">Остановка 3 из 4</p>
     <h2 tabindex="-1"><label for="third-answer">Какое чувство ты хочешь сделать в 2027 году более частым гостем?</label></h2>
     <p class="question-lead" id="third-example">Например: спокойствие, азарт, уверенность, нежность, интерес.</p>
-    <textarea id="third-answer" aria-describedby="third-example" rows="2" maxlength="240" placeholder="Напиши своими словами" required></textarea>
+    <textarea id="third-answer" aria-describedby="third-example" rows="2" placeholder="Напиши своими словами" required></textarea>
     <p class="continue" aria-hidden="true">Листай дальше ↓</p>
   </form>
 
@@ -1173,7 +1217,7 @@ body{min-width:0}
     <p class="count">Остановка 4 из 4</p>
     <h2 tabindex="-1"><label for="fourth-answer">Что ты хочешь сделать в 2027 году для людей, которые тебе дороги, в том числе для себя?</label></h2>
     <p class="question-lead" id="fourth-example">Например: чаще быть на связи, говорить важное, проводить время, не откладывать важное, заниматься тем, что радует.</p>
-    <textarea id="fourth-answer" aria-describedby="fourth-example" rows="2" maxlength="240" placeholder="Напиши своими словами" required></textarea>
+    <textarea id="fourth-answer" aria-describedby="fourth-example" rows="2" placeholder="Напиши своими словами" required></textarea>
     <button class="go" type="submit">Получить открытку</button>
   </form>
 
@@ -1190,9 +1234,9 @@ body{min-width:0}
       <p>Если есть риск, что ты можешь навредить себе прямо сейчас, обратись в местную экстренную службу.</p>
       <button class="go secondary" id="support-back" type="button">Вернуться к ответу</button>
     </div>
-    <div id="result" hidden>
+    <div id="result" hidden><div aria-hidden="true" class="winter-air"><i style="left:3%;width:1px;height:1px;animation-duration:14s;animation-delay:-0.00s"></i><i style="left:50%;width:2px;height:2px;animation-duration:21s;animation-delay:-7.91s"></i><i style="left:97%;width:3px;height:3px;animation-duration:28s;animation-delay:-15.82s"></i><i style="left:44%;width:1px;height:1px;animation-duration:19s;animation-delay:-0.73s"></i><i style="left:91%;width:2px;height:2px;animation-duration:26s;animation-delay:-8.64s"></i><i style="left:38%;width:3px;height:3px;animation-duration:17s;animation-delay:-16.55s"></i><i style="left:85%;width:1px;height:1px;animation-duration:24s;animation-delay:-1.46s"></i><i style="left:32%;width:2px;height:2px;animation-duration:15s;animation-delay:-9.37s"></i><i style="left:79%;width:3px;height:3px;animation-duration:22s;animation-delay:-17.28s"></i><i style="left:26%;width:1px;height:1px;animation-duration:29s;animation-delay:-2.19s"></i><i style="left:73%;width:2px;height:2px;animation-duration:20s;animation-delay:-10.10s"></i><i style="left:20%;width:3px;height:3px;animation-duration:27s;animation-delay:-18.01s"></i><i style="left:67%;width:1px;height:1px;animation-duration:18s;animation-delay:-2.92s"></i><i style="left:14%;width:2px;height:2px;animation-duration:25s;animation-delay:-10.83s"></i><i style="left:61%;width:3px;height:3px;animation-duration:16s;animation-delay:-18.74s"></i><i style="left:8%;width:1px;height:1px;animation-duration:23s;animation-delay:-3.65s"></i><i style="left:55%;width:2px;height:2px;animation-duration:14s;animation-delay:-11.56s"></i><i style="left:2%;width:3px;height:3px;animation-duration:21s;animation-delay:-19.47s"></i><i style="left:49%;width:1px;height:1px;animation-duration:28s;animation-delay:-4.38s"></i><i style="left:96%;width:2px;height:2px;animation-duration:19s;animation-delay:-12.29s"></i><i style="left:43%;width:3px;height:3px;animation-duration:26s;animation-delay:-20.20s"></i></div>
       <article class="postcard" id="postcard">
-        <canvas id="card-canvas" aria-hidden="true" hidden></canvas><div class="postcard-paper">
+        <div id="photos"></div><canvas id="card-canvas" aria-hidden="true" hidden></canvas><div class="postcard-paper">
           <header class="postcard-head">
             <span class="postcard-symbol postcard-bauble" aria-hidden="true"></span>
             <p class="postcard-date" id="card-date"></p><h2 tabindex="-1" id="postcard-title">Мой 2027-й</h2>
@@ -1203,13 +1247,12 @@ body{min-width:0}
         </div>
       </article>
       
-      <div class="actions">
-        <a class="go" id="save" download="Открытка на 2027.png" aria-disabled="true">Сохранить открытку</a>
-        <button class="go secondary" id="share" type="button">Поделиться</button>
-      </div>
-      <p class="status" id="result-status" role="status"></p>
+      <div class="actions"><button id="share" class="go" type="button" disabled>Сохранить или поделиться</button></div>
+<p class="image-help">Чтобы сохранить в галерею, зажми картинку и выбери сохранение изображения, если телефон предлагает этот пункт.</p>
+<div id="downloads" hidden></div>
+<p class="status" id="result-status" role="status"></p>
       <p class="keepsake">Спрячь её в заметки или на рабочий стол.<br>Откроешь через год и удивишься!</p>
-      <textarea class="share-text" id="share-text" aria-label="Текст открытки для копирования" readonly hidden></textarea>
+      
       <p class="return-note">31 декабря 2027-го достань открытку. Что сбылось? Что стало важнее? А что хорошего случилось совсем неожиданно?</p><section class="gift" aria-labelledby="gift-title">
         <h2 id="gift-title">Готово! Твоя капсула времени запечатана.</h2>
         <p>А теперь маленький подарок от меня как от дизайнера.</p>
@@ -1220,7 +1263,7 @@ body{min-width:0}
       </section>
     </div>
   </section>
-<div aria-hidden="true" class="winter-air"><i style="left:3%;width:1px;height:1px;animation-duration:14s;animation-delay:-0.00s"></i><i style="left:50%;width:2px;height:2px;animation-duration:21s;animation-delay:-7.91s"></i><i style="left:97%;width:3px;height:3px;animation-duration:28s;animation-delay:-15.82s"></i><i style="left:44%;width:1px;height:1px;animation-duration:19s;animation-delay:-0.73s"></i><i style="left:91%;width:2px;height:2px;animation-duration:26s;animation-delay:-8.64s"></i><i style="left:38%;width:3px;height:3px;animation-duration:17s;animation-delay:-16.55s"></i><i style="left:85%;width:1px;height:1px;animation-duration:24s;animation-delay:-1.46s"></i><i style="left:32%;width:2px;height:2px;animation-duration:15s;animation-delay:-9.37s"></i><i style="left:79%;width:3px;height:3px;animation-duration:22s;animation-delay:-17.28s"></i><i style="left:26%;width:1px;height:1px;animation-duration:29s;animation-delay:-2.19s"></i><i style="left:73%;width:2px;height:2px;animation-duration:20s;animation-delay:-10.10s"></i><i style="left:20%;width:3px;height:3px;animation-duration:27s;animation-delay:-18.01s"></i><i style="left:67%;width:1px;height:1px;animation-duration:18s;animation-delay:-2.92s"></i><i style="left:14%;width:2px;height:2px;animation-duration:25s;animation-delay:-10.83s"></i><i style="left:61%;width:3px;height:3px;animation-duration:16s;animation-delay:-18.74s"></i><i style="left:8%;width:1px;height:1px;animation-duration:23s;animation-delay:-3.65s"></i><i style="left:55%;width:2px;height:2px;animation-duration:14s;animation-delay:-11.56s"></i><i style="left:2%;width:3px;height:3px;animation-duration:21s;animation-delay:-19.47s"></i><i style="left:49%;width:1px;height:1px;animation-duration:28s;animation-delay:-4.38s"></i><i style="left:96%;width:2px;height:2px;animation-duration:19s;animation-delay:-12.29s"></i><i style="left:43%;width:3px;height:3px;animation-duration:26s;animation-delay:-20.20s"></i></div></main>
+</main>
 </div>
 <script>
 function courtyard(ctx,x,y,w,h){
@@ -1269,60 +1312,52 @@ function courtyard(ctx,x,y,w,h){
   ctx.restore();
 }
 
-function paintPostcard(canvas, card, displayWidth) {
-  const width = Math.max(260, Math.round(displayWidth));
-  const ctx = canvas.getContext('2d');
-  const scale = 3;
-  const edge = Math.round(width * .041);
-  const x = edge + 22;
-  const textWidth = width - 2 * x;
-  const ink = '#16344a';
-  const red = '#912f33';
-  const gold = '#795333';
-  const lines = [];
-  let y = 145;
-
-  function addCopy(copy, font, lineHeight, color) {
-    ctx.font = font;
-    for (const paragraph of copy.split('\n')) {
-      let line = '';
-      for (const word of paragraph.split(/\s+/u)) {
-        const joined = line ? line + ' ' + word : word;
-        if (ctx.measureText(joined).width <= textWidth) {
-          line = joined;
-          continue;
-        }
-        if (line) {
-          lines.push({ text: line, y, font, color });
-          y += lineHeight;
-          line = '';
-        }
-        for (const char of word) {
-          if (ctx.measureText(line + char).width > textWidth) {
-            lines.push({ text: line, y, font, color });
-            y += lineHeight;
-            line = '';
-          }
-          line += char;
+function layoutCard(canvas,card,width){
+  const ctx=canvas.getContext('2d');
+  const textWidth=width-2*(Math.round(width*.041)+22);
+  const pages=[];
+  let lines=[],y=148;
+  const next=()=>{if(lines.length)pages.push({lines,footer:y+13});lines=[];y=148};
+  const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ru',{granularity:'grapheme'}):null;
+  for(const {label,answer} of card.entries){
+    const head=()=>{
+      lines.push({text:label.toUpperCase(),font:'700 14px "PT Sans"',color:'#704927',y});
+      y+=26;
+    };
+    if(y>1940)next();
+    head();
+    const font='400 19px "PT Sans"';
+    ctx.font=font;
+    const emit=text=>{
+      if(y>2010){next();head()}
+      lines.push({text,font,color:'#16344a',y});y+=26;
+    };
+    for(const para of answer.split('\n')){
+      let line='';
+      for(const word of para.trim().split(/\s+/u)){
+        const attempt=line?line+' '+word:word;
+        if(ctx.measureText(attempt).width<=textWidth){line=attempt;continue}
+        if(line){emit(line);line=''}
+        if(ctx.measureText(word).width<=textWidth){line=word;continue}
+        const letters=segmenter?segmenter.segment(word):word;
+        for(const chunk of letters){
+          const letter=chunk.segment??chunk;
+          if(line&&ctx.measureText(line+letter).width>textWidth){emit(line);line=''}
+          line+=letter;
         }
       }
-      lines.push({ text: line, y, font, color });
-      y += lineHeight;
+      emit(line);
     }
+    y+=15;
   }
-
-  for (const { label, answer } of card.entries) {
-    addCopy(label.toUpperCase(), '700 11px "PT Sans"', 21, gold);
-    addCopy(answer, '400 17px "PT Sans"', 24, ink);
-    y += 12;
-  }
-  const footer = y + 18;
-  const height = footer + edge + 120;
-
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
-
+  next();return pages;
+}
+function paintPage(canvas,card,width,{lines,footer},index,total){
+  const ctx=canvas.getContext('2d'),edge=Math.round(width*.041),x=edge+22,textWidth=width-2*x;
+  const red='#912f33',gold='#795333',height=footer+edge+120;
+  const scale=Math.min(3,Math.floor(4096/height*100)/100);
+  canvas.width=Math.ceil(width*scale);canvas.height=Math.ceil(height*scale);
+  ctx.setTransform(scale,0,0,scale,0,0);
   const blue = ctx.createLinearGradient(0, 0, width, height);
   blue.addColorStop(0, '#214e67');
   blue.addColorStop(.52, '#12364e');
@@ -1419,7 +1454,7 @@ function paintPostcard(canvas, card, displayWidth) {
   ctx.fillText(card.title, width / 2, 103, textWidth);
   ctx.fillStyle=gold;
   ctx.font='700 12px "PT Sans"';
-  ctx.fillText(card.date,width/2,58,textWidth);
+  ctx.fillText(card.date+(total>1?'   ·   '+(index+1)+' / '+total:''),width/2,58,textWidth);
   ctx.textAlign = 'left';
 
   ctx.strokeStyle = '#9e74466c';
@@ -1456,20 +1491,20 @@ function setupQuestions({ get, goToStop }) {
   const waiting = get('waiting');
   const finalCard = get('postcard');
   const canvas = get('card-canvas');
-  const save = get('save');
+  
   const status = get('result-status');
-  const shareText = get('share-text');
+  
   const back = get('back');
   let finished = false;
   let showSupport = false;
   let supportIndex = -1;
   let exportVersion = 0;
-  let exportUrl;
-  let exportFile;
+  
+  
 
   const title = get('postcard-title').textContent;
   const signature = get('postcard-signature').textContent;
-  const words = field => field.value.trim().replace(/\s+/gu, ' ');
+  const words = field => field.value.trim().replace(/[^\S\n]+/gu,' ');
   const findSupportAnswer = () => fields.findIndex(field => needsSupport(field.value));
   const cardData = () => ({
     date: new Date().toLocaleDateString('ru-RU'),
@@ -1493,41 +1528,56 @@ function setupQuestions({ get, goToStop }) {
     }));
   }
 
-  function clearExport() { finalCard.classList.remove('painted');canvas.hidden=true;
+    const share=get('share'), photos=get('photos'), downloads=get('downloads');
+  const files=[],urls=[];
+  function clearExport(){
     exportVersion++;
-    if (exportUrl) URL.revokeObjectURL(exportUrl);
-    exportUrl = undefined;
-    exportFile = undefined;
-    save.removeAttribute('href');
-    save.setAttribute('aria-disabled', 'true');
+    share.disabled=true;
+    photos.replaceChildren();downloads.replaceChildren();downloads.hidden=true;
+    for(const url of urls)URL.revokeObjectURL(url);
+    files.length=urls.length=0;
+    finalCard.classList.remove('painted');
+    canvas.width=canvas.height=1;
   }
-
-  async function preparePicture(card) {
+  async function preparePicture(card){
     clearExport();
-    const version = exportVersion;
-    try {
-      await Promise.all(['17px "PT Sans"','700 11px "PT Sans"','26px "Yeseva One"'].map(font=>document.fonts.load(font,'Мой 2027-й')));
-      await document.fonts.ready;
-      if (version !== exportVersion || result.hidden) return;
-      paintPostcard(canvas, card, Math.max(328,Math.min(430,finalCard.clientWidth)));
-      finalCard.classList.add('painted');canvas.hidden=false;
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      if (version !== exportVersion || result.hidden) return;
-      if (!blob?.size) throw new Error('Empty postcard');
-      exportFile = new File([blob], save.download, { type: 'image/png' });
-      exportUrl = URL.createObjectURL(blob);
-      save.href = exportUrl;
-      save.removeAttribute('aria-disabled');
-    } catch {
-      if (version === exportVersion) {
-        status.textContent = 'Картинку подготовить не удалось. Через «Поделиться» можно скопировать текст.';
+    const version=exportVersion;
+    status.textContent='Готовим открытку…';
+    try{
+      await Promise.all(['19px "PT Sans"','700 14px "PT Sans"','26px "Yeseva One"'].map(f=>document.fonts.load(f,'Мой 2027-й')));
+      if(version!==exportVersion||result.hidden)return;
+      const width=Math.max(285,Math.min(410,Math.round(finalCard.clientWidth)));
+      const pages=layoutCard(canvas,card,width);
+      for(let i=0;i<pages.length;i++){
+        const page=pages[i];
+        paintPage(canvas,card,width,page,i,pages.length);
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(version!==exportVersion||result.hidden)return;
+        if(!blob?.size)throw Error('PNG');
+        const name='Мой 2027-й'+(pages.length>1?' — '+(i+1):'')+'.png';
+        const url=URL.createObjectURL(blob);
+        urls.push(url);
+        files.push(new File([blob],name,{type:'image/png'}));
+        const img=new Image();
+        img.className='postcard-photo';img.alt='';img.width=canvas.width;img.height=canvas.height;
+        img.src=url;photos.append(img);
+        const a=document.createElement('a');
+        a.download=name;a.href=url;
+        a.textContent=pages.length>1?'Скачать страницу '+(i+1)+' из '+pages.length:'Скачать открытку в PNG';
+        downloads.append(a);
       }
+      canvas.width=canvas.height=1;
+      finalCard.classList.add('painted');
+      status.textContent=pages.length>1?'Все ответы сохранены на страницах открытки. Всего страниц — '+pages.length+'.':'';
+      share.disabled=false;
+    }catch(err){
+      if(version!==exportVersion)return;
+      clearExport();status.textContent='Не удалось создать картинку. Ответы остались на странице. Вернись к последнему вопросу и попробуй ещё раз.';
     }
   }
-
   function render() {
     status.textContent = '';
-    shareText.hidden = true;
+    
     const card = cardData();
     supportIndex = findSupportAnswer();
     const ready = card.entries.every(entry => entry.answer);
@@ -1597,40 +1647,20 @@ function setupQuestions({ get, goToStop }) {
     if (!result.hidden) preparePicture(cardData());
   }).observe(get('ending'));
 
-  save.addEventListener('click', event => {
-    if (!save.hasAttribute('href')) event.preventDefault();
-  });
-
-  get('share').addEventListener('click', async () => {
-    const card = cardData();
-    const text = [
-      card.title, card.date, ...card.entries.map(({ label, answer }) => label + '\n' + answer), card.signature,
-    ].join('\n\n');
-    try {
-      const files = exportFile ? [exportFile] : [];
-      if (files.length && navigator.canShare?.({ files })) {
-        await navigator.share({ title, files });
+  share.addEventListener('click',async()=>{
+    if(!files.length)return;
+    downloads.hidden=false;
+    try{
+      if(navigator.share && (!navigator.canShare || navigator.canShare({files}))){
+        await navigator.share({files:[...files],title});
         return;
       }
-      if (navigator.canShare?.({ text })) {
-        await navigator.share({ title, text });
-        return;
-      }
-    } catch (error) {
-      if (error.name === 'AbortError') return;
+    }catch(e){
+      if(e.name==='AbortError')return;
     }
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = 'Текст скопирован. Его можно вставить в сообщение.';
-    } catch {
-      shareText.value = text;
-      shareText.hidden = false;
-      shareText.focus();
-      shareText.select();
-      status.textContent = 'Скопируй выделенный текст и вставь его в сообщение.';
-    }
+    status.textContent='Браузер не открыл меню телефона. Можно скачать картинку или зажать её для сохранения.';
+    downloads.scrollIntoView({block:'nearest'});
   });
-
   render();
 }
 
@@ -1758,12 +1788,12 @@ function setupQuestions({ get, goToStop }) {
   stops.forEach((stop,index)=>{
   const field=stop.querySelector('textarea');
   function grow(){
-    const room=wide?180:Math.floor(get('world').clientWidth*[1398,2070,3050,3810][index]/390-stop.offsetTop-field.offsetTop);
+    const room=wide?Math.min(196,Math.floor(world.clientWidth*.47)-field.offsetTop-65):Math.floor(get('world').clientWidth*[1382,2060,3060,3820][index]/390-stop.offsetTop-field.offsetTop);
     const previousScroll=field.scrollTop;field.style.overflowY='hidden';
     field.style.height='auto';
     const required=field.scrollHeight+2;
     field.style.height=Math.min(required,Math.max(76,room))+'px';
-    if(required>room){field.style.overflowY='auto';field.scrollTop=previousScroll;}
+    if(field.scrollHeight>field.clientHeight){field.style.overflowY="auto";field.scrollTop=previousScroll;}
   }
   field.addEventListener('input',grow);
   addEventListener('resize',grow);
